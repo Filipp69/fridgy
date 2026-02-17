@@ -1,0 +1,28 @@
+.social {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background-color: $color-black;
+    transition: background-color $transition;
+
+    svg {
+      color: $color-white;
+      transition: color $transition;
+    }
+
+    @include hover {
+      background-color: $color-primary;
+    }
+  }
+  &__icon {
+    transition: $transition;
+    fill: $color-black;
+  }
+}

@@ -1,0 +1,45 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background-color: $color-white;
+  transition: background-color $transition-long;
+
+  &.menu-open {
+    .header__logo {
+      @include media(max, 767) {
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+  }
+
+  &__logo {
+    transition: opacity $transition;
+    img {
+      height: 50px;
+      width: auto;
+      @include media(max, 767) {
+        height: 35px;
+      }
+    }
+  }
+
+  &:has(.burger--open) {
+    background-color: transparent;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: $header-height;
+  }
+
+  &__right {
+    display: flex;
+    gap: 20px;
+  }
+}
